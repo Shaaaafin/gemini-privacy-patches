@@ -1,13 +1,18 @@
 group = "app.gwp"
 
+val releaseRepository = providers.gradleProperty("gwp.repository")
+    .orElse(providers.environmentVariable("GITHUB_REPOSITORY")).orNull
+
 patches {
     about {
-        name = "Gemini Work Profile Patches"
-        description = "Run the Gemini app inside Android work profiles (Shelter, Island, Secure Folder) with microG"
-        source = "git@github.com:Johannes7k75/gemini-work-profile-patches.git"
-        author = "Johannes7k75"
+        name = "Gemini Privacy & Work Profile Patches"
+        description = "Privacy controls and work-profile support for Gemini using microG"
+        author = releaseRepository?.substringBefore('/') ?: "Gemini Privacy Patches contributors"
+        if (releaseRepository != null) {
+            source = "https://github.com/$releaseRepository.git"
+            website = "https://github.com/$releaseRepository"
+        }
         contact = "na"
-        website = "https://github.com/Johannes7k75/gemini-work-profile-patches"
         license = "GPLv3"
     }
 }
@@ -29,6 +34,7 @@ tasks {
 
         classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
         mainClass.set("util.PatchListGeneratorKt")
+        args(project.version.toString())
     }
 
     // Used by gradle-semantic-release-plugin.

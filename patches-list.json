@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0",
+  "version": "1.0.1-dev.5",
   "patches": [
     {
       "name": "Allow work profile",
@@ -25,17 +25,408 @@
               "description": null
             },
             {
-              "version": "17.72.17.ve.arm64",
-              "versionCodes": null,
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             },
             {
               "version": "17.70.11.ve.arm64",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
               "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block camera and microphone",
+      "description": "Removes camera and microphone permissions. Voice input, Gemini Live audio/video and taking photos inside the app will be unavailable.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.googlequicksearchbox",
+          "name": "Google",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
               "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.70.11.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block location and nearby devices",
+      "description": "Removes device location, activity recognition, Bluetooth, nearby Wi-Fi and NFC access. Location-based answers and nearby-device features may be limited.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.googlequicksearchbox",
+          "name": "Google",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.70.11.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block personal data access",
+      "description": "Prevents access to contacts, calendars, SMS, call logs, phone identifiers and browser history. Disables local phone and SMS actions. Account access for microG sign-in is retained.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.googlequicksearchbox",
+          "name": "Google",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.70.11.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable client telemetry",
+      "description": "Drops Clearcut and Google Play services client telemetry events, disables Primes crash uploads, Cronet telemetry, RenderNext crash metadata, measurement and install attribution. Removes advertising ID and attribution permissions, disables Lens federated analytics, and opts out of Firebase reporting.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.bard",
+          "name": "Gemini",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4E7CF6",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.0.411.1041356000.0-release",
+              "versionCodes": {
+                "ARM64_V8A": 444,
+                "ARMEABI_V7A": 444,
+                "X86_64": 444,
+                "X86": 444
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "1.0.1029085851",
+              "versionCodes": {
+                "ARM64_V8A": 361,
+                "ARMEABI_V7A": 361,
+                "X86_64": 361,
+                "X86": 361
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "1.0.995038376",
+              "versionCodes": {
+                "ARM64_V8A": 345,
+                "ARMEABI_V7A": 345,
+                "X86_64": 345,
+                "X86": 345
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.google.android.googlequicksearchbox",
+          "name": "Google",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.70.11.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable system assistant access",
+      "description": "Removes background hotword privileges, overlays, notification access and screenshot detection. Disables registration of system assistant, voice keyboard, notification listener and call services.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.googlequicksearchbox",
+          "name": "Google",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.70.11.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             }
           ]
@@ -48,7 +439,62 @@
       "description": "Removes the app's icon(s) from the launcher. Useful for the cloned Google app, which is only opened through Gemini.",
       "default": false,
       "category": null,
-      "compatiblePackages": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.googlequicksearchbox",
+          "name": "Google",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.70.11.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
       "options": []
     },
     {
@@ -74,10 +520,39 @@
               "description": null
             },
             {
-              "version": "1.0.995038376",
-              "versionCodes": null,
+              "version": "1.0.411.1041356000.0-release",
+              "versionCodes": {
+                "ARM64_V8A": 444,
+                "ARMEABI_V7A": 444,
+                "X86_64": 444,
+                "X86": 444
+              },
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "1.0.1029085851",
+              "versionCodes": {
+                "ARM64_V8A": 361,
+                "ARMEABI_V7A": 361,
+                "X86_64": 361,
+                "X86": 361
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "1.0.995038376",
+              "versionCodes": {
+                "ARM64_V8A": 345,
+                "ARMEABI_V7A": 345,
+                "X86_64": 345,
+                "X86": 345
+              },
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -108,17 +583,282 @@
               "description": null
             },
             {
-              "version": "17.72.17.ve.arm64",
-              "versionCodes": null,
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             },
             {
               "version": "17.70.11.ve.arm64",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
               "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Restore thinking-level selector",
+      "description": "Enables the thinking level menu on older builds and verifies the native menu on newer builds. Uses only the thinking levels supplied by Gemini.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.googlequicksearchbox",
+          "name": "Google",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
               "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.70.11.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Restrict app visibility",
+      "description": "Removes unrestricted installed-app queries, package size queries, usage statistics, task inspection and cross-profile access. Android still exposes essential system and explicitly queried apps.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.googlequicksearchbox",
+          "name": "Google",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.70.11.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.google.android.apps.bard",
+          "name": "Gemini",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4E7CF6",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.0.411.1041356000.0-release",
+              "versionCodes": {
+                "ARM64_V8A": 444,
+                "ARMEABI_V7A": 444,
+                "X86_64": 444,
+                "X86": 444
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "1.0.1029085851",
+              "versionCodes": {
+                "ARM64_V8A": 361,
+                "ARMEABI_V7A": 361,
+                "X86_64": 361,
+                "X86": 361
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "1.0.995038376",
+              "versionCodes": {
+                "ARM64_V8A": 345,
+                "ARMEABI_V7A": 345,
+                "X86_64": 345,
+                "X86": 345
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Restrict media library access",
+      "description": "Removes shared-storage and media-library permissions. Files selected through Android's system picker can still be accessed through the URI granted by the user.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.googlequicksearchbox",
+          "name": "Google",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#4285F4",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.70.11.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             }
           ]
@@ -149,17 +889,39 @@
               "description": null
             },
             {
-              "version": "17.72.17.ve.arm64",
-              "versionCodes": null,
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             },
             {
               "version": "17.70.11.ve.arm64",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 30,
               "description": null
             }
           ]
@@ -190,17 +952,39 @@
               "description": null
             },
             {
-              "version": "17.72.17.ve.arm64",
-              "versionCodes": null,
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             },
             {
               "version": "17.70.11.ve.arm64",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 30,
               "description": null
             }
           ]
@@ -231,17 +1015,39 @@
               "description": null
             },
             {
-              "version": "17.72.17.ve.arm64",
-              "versionCodes": null,
+              "version": "17.85.20.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301853776
+              },
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.84.16.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301851796
+              },
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "17.72.17.ve.arm64",
+              "versionCodes": {
+                "ARM64_V8A": 301831138
+              },
+              "isExperimental": false,
+              "minSdk": 30,
               "description": null
             },
             {
               "version": "17.70.11.ve.arm64",
-              "versionCodes": null,
+              "versionCodes": {
+                "ARM64_V8A": 301827586
+              },
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 30,
               "description": null
             }
           ]

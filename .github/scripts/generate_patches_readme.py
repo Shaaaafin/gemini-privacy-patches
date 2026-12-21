@@ -88,19 +88,13 @@ for patch in data["patches"]:
             by_pkg[key]["patches"][patch["name"]] = patch
 
 
-def anchor(name):
-    """Convert a patch name to a GitHub-compatible anchor slug."""
-    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", name.lower())).strip("-")
-
-
 def patches_table(patches):
     """Render a sorted markdown table of patches with name, description, and options."""
     rows = [
-        "| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |",
-        "|----------|----------------|-----------|",
+        "| 💊&nbsp;Patch | 📜&nbsp;Description | Default | ⚙️&nbsp;Options |",
+        "|----------|----------------|---------|-----------|",
     ]
     for p in sorted(patches, key=lambda x: x["name"]):
-        a = anchor(p["name"])
         options = p.get("options") or []
         if options:
             # Show only option titles as a bullet list
@@ -109,7 +103,8 @@ def patches_table(patches):
         else:
             opts_cell = ""
         desc = (p.get("description") or "").replace("\n", "<br>")
-        rows.append(f"| [{p['name']}](#{a}) | {desc} | {opts_cell} |")
+        default = "On" if p.get("default") else "Off"
+        rows.append(f"| {p['name']} | {desc} | {default} | {opts_cell} |")
     return "\n".join(rows)
 
 
@@ -164,11 +159,9 @@ def spoiler(label, package, count, targets, tbl, expanded=False):
 
 def build_content(expanded=False):
     """Build the full generated patches section."""
-    lines = [
-        f"> **[v{ver}](https://github.com/{owner}/{repo}/releases/tag/v{ver})**"
-        f"&nbsp;&nbsp;•&nbsp;&nbsp;`{branch}`&nbsp;&nbsp;•&nbsp;&nbsp;"
-        f"{total} patches total"
-    ]
+    heading = (f"**v{ver}** local build" if branch == "local" else
+               f"**[v{ver}](https://github.com/{owner}/{repo}/releases/tag/v{ver})** · `{branch}`")
+    lines = [f"> {heading} · {total} distinct patches"]
 
     # One spoiler per app, in the order they appear in the JSON
     for entry in by_pkg.values():
@@ -198,7 +191,7 @@ def build_content(expanded=False):
 raw_ver = data["version"]
 # Strip leading "v" if present
 ver   = raw_ver.lstrip("v")
-total = sum(len(e["patches"]) for e in by_pkg.values()) + len(universal)
+total = len(data["patches"])
 
 readme = readme_path.read_text(encoding="utf-8")
 
@@ -236,6 +229,13 @@ generated  = build_content(expanded=expanded)
 # Replace template links if present
 readme = readme.replace("https://morphe.software/add-source?github=xyz-user/xyz-patches", f"https://morphe.software/add-source?github={repo_full}")
 readme = readme.replace("https://github.com/xyz-user/xyz-patches", f"https://github.com/{repo_full}")
+source_start = "<!-- SOURCE_LINK_START -->"
+source_end = "<!-- SOURCE_LINK_END -->"
+if source_start in readme and source_end in readme:
+    source_link = ("This local build has no published GitHub source yet." if branch == "local" else
+                   f"[Add to Morphe](https://morphe.software/add-source?github={repo_full}) · "
+                   f"[GitHub repository](https://github.com/{repo_full})")
+    readme = re.sub(rf"{source_start}.*?{source_end}", f"{source_start}\n{source_link}\n{source_end}", readme, flags=re.DOTALL)
 
 new_readme = re.sub(
     rf"{START_PATTERN}.*?{re.escape(END_MARKER)}",
