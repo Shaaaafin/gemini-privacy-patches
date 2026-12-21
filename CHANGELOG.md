@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/Shaaaafin/gemini-privacy-patches/compare/v1.0.0...v1.1.0) (2026-12-21)
+
+### ✨ New Features
+
+* add Gemini privacy controls and expanded version support ([9013ef0](https://github.com/Shaaaafin/gemini-privacy-patches/commit/9013ef02ec8b356256dd28f6770a21ec4feb0926))
+
 ## 1.0.0 (2026-11-10)
 
 ### ✨ New Features

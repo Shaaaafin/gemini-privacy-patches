@@ -3,6 +3,7 @@ package app.gwp.patches.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.SupportedAbi
 
 object Constants {
     const val GOOGLE_PACKAGE = "com.google.android.googlequicksearchbox"
@@ -27,10 +28,14 @@ object Constants {
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x4285F4,
         targets = listOf(
-            // Patches locate code by stable strings and code shape, so new versions are expected to work.
+            // Unknown versions require an explicit experimental patch run.
             AppTarget(version = null, isExperimental = true),
-            AppTarget(version = "17.72.17.ve.arm64"),
-            AppTarget(version = "17.70.11.ve.arm64"),
+            AppTarget(version = "17.85.20.ve.arm64", versionCodes = mapOf(SupportedAbi.ARM64_V8A to 301853776),
+                minSdk = 30),
+            AppTarget(version = "17.84.16.ve.arm64", versionCodes = mapOf(SupportedAbi.ARM64_V8A to 301851796),
+                minSdk = 30, isExperimental = true),
+            AppTarget(version = "17.72.17.ve.arm64", versionCodes = mapOf(SupportedAbi.ARM64_V8A to 301831138), minSdk = 30),
+            AppTarget(version = "17.70.11.ve.arm64", versionCodes = mapOf(SupportedAbi.ARM64_V8A to 301827586), minSdk = 30),
         )
     )
 
@@ -41,7 +46,9 @@ object Constants {
         appIconColor = 0x4E7CF6,
         targets = listOf(
             AppTarget(version = null, isExperimental = true),
-            AppTarget(version = "1.0.995038376"),
+            AppTarget(version = "1.0.411.1041356000.0-release", versionCode = 444, minSdk = 29),
+            AppTarget(version = "1.0.1029085851", versionCode = 361, minSdk = 29),
+            AppTarget(version = "1.0.995038376", versionCode = 345, minSdk = 29),
         )
     )
 }

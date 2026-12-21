@@ -149,6 +149,7 @@ private fun Element.androidName() = getAttributeNS(ANDROID_NS, "name").ifEmpty {
 private fun patchManifest() = document("AndroidManifest.xml").use { document ->
     val manifest = document.documentElement
     val application = document.getElementsByTagName("application").item(0) as Element
+    val metadata = application.getElementsByTagName("meta-data")
 
     // microG: present the original package name and Google's signature to Google servers.
     mapOf(
@@ -156,24 +157,32 @@ private fun patchManifest() = document("AndroidManifest.xml").use { document ->
         "$MICROG_VENDOR.android.gms.SPOOFED_PACKAGE_SIGNATURE" to GOOGLE_APP_SIGNATURE_SHA1,
         "$MICROG_VENDOR.MICROG_PACKAGE_NAME" to MICROG_PACKAGE,
     ).forEach { (name, value) ->
-        application.appendChild(document.createElement("meta-data").apply {
-            setAttribute("android:name", name)
-            setAttribute("android:value", value)
-        })
+        val entry = (0 until metadata.length).map { metadata.item(it) as Element }
+            .firstOrNull { it.parentNode == application && it.androidName() == name }
+            ?: document.createElement("meta-data").also { application.appendChild(it) }
+        entry.setAttributeNS(ANDROID_NS, "android:name", name)
+        entry.removeAttributeNS(ANDROID_NS, "resource")
+        entry.setAttributeNS(ANDROID_NS, "android:value", value)
     }
 
     // Package visibility (Android 11+): the app must be allowed to see microG.
     val queries = (document.getElementsByTagName("queries").item(0) as? Element)
         ?: document.createElement("queries").also { manifest.appendChild(it) }
-    queries.appendChild(document.createElement("package").apply { setAttribute("android:name", MICROG_PACKAGE) })
+    val queryPackages = queries.getElementsByTagName("package")
+    if ((0 until queryPackages.length).none { (queryPackages.item(it) as Element).androidName() == MICROG_PACKAGE }) {
+        queries.appendChild(document.createElement("package").apply { setAttributeNS(ANDROID_NS, "android:name", MICROG_PACKAGE) })
+    }
 
+    val permissions = manifest.getElementsByTagName("uses-permission")
     listOf(
         "android.permission.GET_ACCOUNTS",
         MICROG_EXTENDED_ACCESS,
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_EXACT_ALARM",
     ).forEach { permission ->
-        manifest.appendChild(document.createElement("uses-permission").apply { setAttribute("android:name", permission) })
+        if ((0 until permissions.length).none { (permissions.item(it) as Element).androidName() == permission }) {
+            manifest.appendChild(document.createElement("uses-permission").apply { setAttributeNS(ANDROID_NS, "android:name", permission) })
+        }
     }
 
     // Boot / update receivers crash in the clone.

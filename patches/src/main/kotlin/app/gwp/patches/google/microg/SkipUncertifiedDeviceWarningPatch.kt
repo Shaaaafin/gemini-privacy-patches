@@ -8,8 +8,10 @@ import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction20t
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val UNCERTIFIED_ACTIVITY = "Lcom/google/android/gms/gmscompliance/ui/UncertifiedDeviceActivity;"
 
@@ -29,10 +31,17 @@ val skipUncertifiedDeviceWarningPatch = patch(
         DeviceComplianceFeatureFingerprint.matchAll(1..1).single().method.let { method ->
             val ins = method.instructions.toList()
             val gates = ins.indices.filter { i ->
-                i > 0 && i + 1 < ins.size && ins[i].opcode == Opcode.MOVE_RESULT &&
-                    (ins[i - 1] as? ReferenceInstruction)?.reference.toString() == "Ljava/lang/Boolean;->booleanValue()Z" &&
-                    ins[i + 1].opcode == Opcode.IF_NEZ &&
-                    (ins[i] as OneRegisterInstruction).registerA == (ins[i + 1] as OneRegisterInstruction).registerA
+                if (i == 0 || i + 1 >= ins.size || ins[i].opcode != Opcode.MOVE_RESULT ||
+                    (ins[i - 1] as? ReferenceInstruction)?.reference.toString() != "Ljava/lang/Boolean;->booleanValue()Z"
+                ) return@filter false
+                val register = (ins[i] as OneRegisterInstruction).registerA
+                val next = ins[i + 1]
+                // Newer builds compute !enabled for the helper's return value before branching on enabled.
+                val branch = if (next.opcode == Opcode.XOR_INT_LIT8 && i + 2 < ins.size &&
+                    method.returnType == "Z" && (next as TwoRegisterInstruction).registerB == register &&
+                    (next as NarrowLiteralInstruction).narrowLiteral == 1
+                ) ins[i + 2] else next
+                branch.opcode == Opcode.IF_NEZ && (branch as OneRegisterInstruction).registerA == register
             }
             val gate = gates.singleOrNull() ?: throw PatchException("Expected one compliance gate, found ${gates.size}")
             val register = (ins[gate] as OneRegisterInstruction).registerA

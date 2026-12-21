@@ -24,6 +24,10 @@ provided that such references:
 Gemini Work Profile Patches
 ===========================
 
+This project is based on Johannes7k75's Gemini Work Profile Patches
+(https://github.com/Johannes7k75/gemini-work-profile-patches), licensed
+under GPLv3.
+
 This project contains code adapted from Morphe Patches
 (https://github.com/MorpheApp/morphe-patches), licensed under the GNU GPL v3
 with the additional section 7 terms above. Adapted files carry a header that

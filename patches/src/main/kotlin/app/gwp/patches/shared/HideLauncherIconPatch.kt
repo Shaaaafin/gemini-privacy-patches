@@ -1,5 +1,6 @@
 package app.gwp.patches.shared
 
+import app.gwp.patches.shared.Constants.COMPATIBILITY_GOOGLE
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
@@ -9,9 +10,8 @@ private const val LAUNCHER = "android.intent.category.LAUNCHER"
 private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
 
 /**
- * Works for any app, with or without cloning: the launcher icon comes from the LAUNCHER category in the
- * manifest, not from the package name. Activities stay startable explicitly (Gemini still opens the
- * cloned Google app).
+ * The companion's launcher icon comes from the LAUNCHER category in the manifest. Activities stay
+ * startable explicitly so the Gemini launcher can still open the cloned Google app.
  *
  * Android 10+ may show a synthetic "app info" icon for apps without launcher activity; it can be turned off
  * device-wide with `adb shell settings put global show_hidden_icon_apps_enabled 0`.
@@ -23,6 +23,8 @@ val hideLauncherIconPatch = patch(
         "which is only opened through Gemini.",
     default = false,
 ) {
+    compatibleWith(COMPATIBILITY_GOOGLE)
+
     execute {
         document("AndroidManifest.xml").use { document ->
             val categories = document.getElementsByTagName("category")
