@@ -171,7 +171,8 @@ and full live network traffic still require runtime verification.
 ## Publishing the patch source
 
 Use a fork or new public repository with the existing `.github/workflows/release.yml` and `.releaserc` release
-automation. The release author and repository identity derive from the repository configured in GitHub Actions. The
+automation. Automated release commits use the repository owner’s GitHub identity. The release author and
+repository identity derive from the repository configured in GitHub Actions. The
 workflow builds the patch bundle, generates matching patch and download metadata, and produces the add-source
 link. For local Gradle builds, `-Pgwp.repository=OWNER/REPOSITORY` can set the optional repository identity.
 
@@ -186,6 +187,10 @@ immediately. Distribute source and patch bundles through the repository and reta
   `adb shell settings put global show_hidden_icon_apps_enabled 0`.
 
 ## 🙏 Credits
+
+The work-profile implementation originated with Johannes7k75. The upstream project, related research,
+license notices and original authorship are credited below. The original release history is preserved at
+[`archive/v1.1.0-original`](https://github.com/Shaaaafin/gemini-privacy-patches/tree/archive/v1.1.0-original).
 
 - [Johannes7k75/gemini-work-profile-patches](https://github.com/Johannes7k75/gemini-work-profile-patches) — the original work-profile patch project and its GPLv3 code.
 - [ryuya0124/gemini-microg-patches](https://github.com/ryuya0124/gemini-microg-patches) — the original research on
