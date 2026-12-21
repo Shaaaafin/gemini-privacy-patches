@@ -17,7 +17,7 @@ a broken app.
 Import the `.mpp` bundle in Morphe Manager under **Sources → Local**. Use the same bundle for both apps.
 
 <!-- SOURCE_LINK_START -->
-This local build has no published GitHub source yet.
+[Add to Morphe](https://morphe.software/add-source?github=Shaaaafin/gemini-privacy-patches) · [GitHub repository](https://github.com/Shaaaafin/gemini-privacy-patches)
 <!-- SOURCE_LINK_END -->
 
 ## 📋 Requirements
@@ -99,7 +99,7 @@ clone has to be uninstalled first and you have to sign in again.
 🧪 marks experimental versions. They must be explicitly selected for testing until their on-device behavior is verified.
 
 <!-- PATCHES_START EXPANDED -->
-> **v1.0.1-dev.5** local build · 15 distinct patches
+> **[v1.1.0](https://github.com/Shaaaafin/gemini-privacy-patches/releases/tag/v1.1.0)** · `main` · 15 distinct patches
 <details open>
 <summary>📦 Google&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
