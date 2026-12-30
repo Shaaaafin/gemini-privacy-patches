@@ -110,7 +110,7 @@ clone has to be uninstalled first and you have to sign in again.
 🧪 marks experimental versions. They must be explicitly selected for testing until their on-device behavior is verified.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.1.0](https://github.com/Shaaaafin/gemini-privacy-patches/releases/tag/v1.1.0)** · `main` · 15 distinct patches
+> **[v1.2.0](https://github.com/Shaaaafin/gemini-privacy-patches/releases/tag/v1.2.0)** · `main` · 15 distinct patches
 <details open>
 <summary>📦 Google&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
@@ -119,8 +119,8 @@ clone has to be uninstalled first and you have to sign in again.
 
 **🎯 Supported versions:**
 
-| 17.85.20.ve.arm64 | 🧪&nbsp;17.84.16.ve.arm64 | 17.72.17.ve.arm64 | 17.70.11.ve.arm64 |
-| :---: | :---: | :---: | :---: |
+| 17.86.11.sa.arm64 | 17.85.20.ve.arm64 | 🧪&nbsp;17.84.16.ve.arm64 | 17.72.17.ve.arm64 | 17.70.11.ve.arm64 |
+| :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | Default | ⚙️&nbsp;Options |
 |----------|----------------|---------|-----------|
@@ -137,7 +137,7 @@ clone has to be uninstalled first and you have to sign in again.
 | Restrict media library access | Removes shared-storage and media-library permissions. Files selected through Android's system picker can still be accessed through the URI granted by the user. | On |  |
 | Skip uncertified device warning | Skips the local "device is not Play Protect certified" screen that the bundled Google Play services client shows with microG. Does not change any device or server certification state. | On |  |
 | Unlock update-required chats | Keeps the input field and hides the "Update required for this conversation" card ("App aktualisieren") that the server shows for some chats. The patched app cannot be updated from the Play Store, so this card would otherwise block these chats for good. | On |  |
-| microG support | Installs the Google app as a separate clone that signs in with microG (app.revanced.android.gms) instead of Google Play services. microG must be installed in the same profile. | On |  |
+| microG support | Installs the Google app as a separate clone that signs in with Morphe microG 8.x or MicroG-RE 7.x instead of Google Play services. microG must be installed in the same profile. | On | • microG version |
 
 </details>
 
