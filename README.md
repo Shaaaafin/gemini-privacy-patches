@@ -22,8 +22,9 @@ Import the `.mpp` bundle in Morphe Manager under **Sources → Local**. Use the 
 
 ## 📋 Requirements
 
-- [MicroG-RE](https://github.com/MorpheApp/MicroG-RE) (`app.revanced.android.gms`) installed **in the work profile**,
-  with your Google account added in microG.
+- [Morphe microG 8.0.1](https://github.com/MorpheApp/morphe-microg/releases/tag/8.0.1)
+  (`app.morphe.android.gms`) installed **in the work profile**, with your Google account added there.
+  MicroG-RE 7.x (`app.revanced.android.gms`) is also supported via the **microG version** option.
 - The original **Google** app and **Gemini** app (they stay installed; they are only the source for patching).
 - Morphe Manager (or Morphe Desktop).
 - Android 11 or newer on an ARM64 device for the supported Google companion builds.
@@ -31,6 +32,8 @@ Import the `.mpp` bundle in Morphe Manager under **Sources → Local**. Use the 
 ## 🚀 Setup
 
 1. In Morphe Manager, patch the **Google** app with this bundle (all default patches).
+   Under **microG support → microG version**, choose the installation holding your account. Morphe microG 8.x
+   is the default. Select MicroG-RE 7.x for the previous package. The choice is made when patching the Google app.
    Do **not** additionally enable the official "Clone app" patch — cloning is already included.
 2. Patch the **Gemini** app with this bundle. Supply a complete APK or full APKM/XAPK for both apps so Morphe merges
    the density and other resource splits before patching. The patcher rejects base APKs with required splits and
@@ -41,6 +44,14 @@ Import the `.mpp` bundle in Morphe Manager under **Sources → Local**. Use the 
 
 Start the work-profile app with **Gemini (Morphe)**. The optional *Hide launcher icon* patch hides the Google clone's
 launcher icon.
+
+### Moving from MicroG-RE 7.x to Morphe microG 8.x
+
+Install both in the same profile while migrating. Add your account in the new microG, then patch the original
+Google app with the 8.x option and update the clone with the same signing key. The existing patched Gemini
+launcher can open the updated clone. If Android stops prompting after a denial, open **Google (Morphe) →
+App info → Permissions** and review microG Extended Access. Keep 7.x while any other app still depends on
+`app.revanced.android.gms`. Each clone uses one microG package at a time.
 
 ## Client telemetry
 
@@ -152,6 +163,16 @@ clone has to be uninstalled first and you have to sign in again.
 <!-- PATCHES_END -->
 
 ## Build verification
+
+Google 17.86.11.sa.arm64 (301855509, Android 11+, nodpi) passed all 12 default patches with Morphe
+Desktop 2.9.0 and 2.3.0. The MicroG-RE 7.x build also passed with the two optional patches enabled.
+The 8.0.1 build launched through Gemini in a work profile, connected to the Morphe microG services,
+and displayed the signed-in thinking-level menu. The clone disables the Google Search widget receiver on
+this specific build because it crashed on package update. The original Google app retains its widgets.
+
+Run `python3 patches/src/test/verify_microg.py patched-google.apk app.morphe` with Android SDK
+`aapt` on PATH to check the manifest, privacy permissions and injected DEX references. For the 7.x build,
+use `app.revanced` as the second argument.
 
 The local dev.5 release was built from seven Google-signed inputs with Morphe Desktop 2.6.3 and fingerprint
 validation enabled. The newest pair also passed patching with Desktop 2.3.0. All final APKs passed signature,
