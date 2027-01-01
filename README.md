@@ -164,6 +164,19 @@ clone has to be uninstalled first and you have to sign in again.
 
 ## Build verification
 
+### Clone and sharing checks
+
+On Google 17.86.11.sa.arm64, the local build redirects file shares, provider lookups and custom permission
+checks to the declarations of the cloned app. The search companion now normalizes cached process names on
+both branches of the lookup. A Pixel 7a work profile opened Google (Morphe) directly and reached the Android
+share sheet from a Gemini Deep Research report. The provider remains private and grants temporary URI access.
+
+To check a build with JDK 21 and Android SDK Build Tools on PATH, run
+`python3 patches/src/test/verify_clone_references.py original.apk patched.apk --morphe path/to/morphe-desktop-all.jar`.
+This checks the packaged manifest, Gemini's export and attachment paths, DEX references and process-name branches.
+
+### Earlier builds
+
 Google 17.86.11.sa.arm64 (301855509, Android 11+, nodpi) passed all 12 default patches with Morphe
 Desktop 2.9.0 and 2.3.0. The MicroG-RE 7.x build also passed with the two optional patches enabled.
 The 8.0.1 build launched through Gemini in a work profile, connected to the Morphe microG services,
@@ -202,7 +215,6 @@ immediately. Distribute source and patch bundles through the repository and reta
 
 ## ⚠️ Known issues
 
-- "Google (Morphe)" opened directly crashes (it is meant to be started by Gemini).
 - Assistant features outside the Gemini app (overlay, "Hey Google", assist gesture) are not covered.
 - Android 10+ may show an "app info" placeholder icon for apps without launcher icon; turn it off with
   `adb shell settings put global show_hidden_icon_apps_enabled 0`.
