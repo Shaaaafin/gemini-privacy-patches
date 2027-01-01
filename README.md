@@ -110,9 +110,9 @@ clone has to be uninstalled first and you have to sign in again.
 🧪 marks experimental versions. They must be explicitly selected for testing until their on-device behavior is verified.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0](https://github.com/Shaaaafin/gemini-privacy-patches/releases/tag/v1.2.0)** · `main` · 15 distinct patches
+> **[v1.2.1](https://github.com/Shaaaafin/gemini-privacy-patches/releases/tag/v1.2.1)** · `main` · 16 distinct patches
 <details open>
-<summary>📦 Google&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
+<summary>📦 Google&nbsp;&nbsp;•&nbsp;&nbsp;15 patches</summary>
 <br>
 
 **Package name:** `com.google.android.googlequicksearchbox`
@@ -131,6 +131,7 @@ clone has to be uninstalled first and you have to sign in again.
 | Disable client telemetry | Drops Clearcut and Google Play services client telemetry events, disables Primes crash uploads, Cronet telemetry, RenderNext crash metadata, measurement and install attribution. Removes advertising ID and attribution permissions, disables Lens federated analytics, and opts out of Firebase reporting. | On |  |
 | Disable system assistant access | Removes background hotword privileges, overlays, notification access and screenshot detection. Disables registration of system assistant, voice keyboard, notification listener and call services. | On |  |
 | Hide launcher icon | Removes the app's icon(s) from the launcher. Useful for the cloned Google app, which is only opened through Gemini. | Off |  |
+| Refresh stalled chats | Uses Gemini's existing 15-second refresh timer for pending replies with no polling schedule. Reloads the last turn in the open chat without resending the prompt. | On |  |
 | Request microG permissions | Asks for account access and microG extended access when Gemini starts, so signing in works without granting them manually. | On |  |
 | Restore thinking-level selector | Enables the thinking level menu on older builds and verifies the native menu on newer builds. Uses only the thinking levels supplied by Gemini. | On |  |
 | Restrict app visibility | Removes unrestricted installed-app queries, package size queries, usage statistics, task inspection and cross-profile access. Android still exposes essential system and explicitly queried apps. | On |  |
